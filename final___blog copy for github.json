@@ -1,0 +1,1653 @@
+{
+  "name": "final___blog copy for github",
+  "nodes": [
+    {
+      "parameters": {
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "title",
+              "returnArray": true
+            },
+            {
+              "key": "headings",
+              "cssSelector": "h2, h3",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f45475f3-37dc-4f4f-a255-b3aa1e939377",
+      "name": "Extract HTML",
+      "type": "n8n-nodes-base.htmlExtract",
+      "position": [
+        2032,
+        112
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w",
+          "mode": "list",
+          "cachedResultName": "SEO_Keyword_Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 818322131,
+          "mode": "list",
+          "cachedResultName": "seed keyword",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit#gid=818322131"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        400
+      ],
+      "id": "53559852-4cd2-409b-b75a-d269959c361e",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "url": "=https://serpapi.com/search.json\n",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json[\"primary keyword\"] }}"
+            },
+            {
+              "name": "api_key"
+            },
+            {
+              "name": "engine",
+              "value": "google"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -992,
+        96
+      ],
+      "id": "187f16f9-01f0-4ceb-9b8b-7ab33646a6d7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ff85e7a-9a0a-4142-a4ff-f7360bfc14f8",
+              "name": "urls",
+              "value": "={{$json[\"organic_results\"]}}",
+              "type": "array"
+            },
+            {
+              "id": "a5bea860-1bb4-49d0-989d-529c06873888",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -656,
+        96
+      ],
+      "id": "6ef9e6a6-cdf4-442a-b9bc-ea12a4ac7404",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.links }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1456,
+        112
+      ],
+      "id": "07101cf0-886c-4896-a91a-8c280f1bd3f8",
+      "name": "competitor website",
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "urls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        96
+      ],
+      "id": "95a0d7be-e583-4879-87d9-2b493713ae3c",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "content": "Reads keyword from Google Sheet when a new row is added.\n",
+        "height": 80,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1376,
+        -400
+      ],
+      "typeVersion": 1,
+      "id": "628d8057-44ee-46c1-9166-1660d46902e7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Uses SerpAPI to get top Google search results for the keyword.",
+        "height": 80,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1104,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "a8fb7cea-15b3-40ca-ab28-7d71f8929305",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Extracts the organic_results array from the SerpAPI response so only competitor URLs remain.",
+        "height": 96,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "0dd7a391-2ada-4296-88ee-0decb1f5fc4d",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Splits the organic_results array into individual items so each competitor URL can be processed separately.",
+        "height": 96,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "e8d6254d-1fea-4fe1-90cf-4f4d464af348",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Runs the workflow for each competitor URL separately.\nThis allows us to fetch and extract headings (H1/H2/H3) from multiple competitor sites.",
+        "height": 112,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -176,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "6f3728ab-cc99-4156-ab41-b1a459ba2045",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Sends a GET request to the competitor website URL.\nReturns the full HTML source code so we can extract headings from it.",
+        "height": 112,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        144,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "5c49d425-a46e-420c-8f19-72336d933286",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "Parses the competitor’s HTML and extracts:\nAll <h2> headings\nAll <h3> headings\nReturn value is an array, so we get ALL headings (not just one).\nUseful for SEO competitor analysis.",
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "561f472e-56b8-4d61-954d-1edcb6bd9e55",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/burbn~semrush-keyword-magic-tool/runs?token=",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"keyword\": \"{{ $json.keyword.trim() }}\",\n  \"country\": \"{{ $json.country }}\",\n  \"language\": \"{{ $json.language }}\",\n  \"maxResults\": {{ $json.maxResults }}\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -320,
+        752
+      ],
+      "id": "216a0a6a-0bd2-4e77-bfc3-ba915a5a66bc",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/burbn~semrush-keyword-magic-tool/runs/last/dataset/items?token=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1424,
+        752
+      ],
+      "id": "d5753d94-08d5-4e31-8db3-0fe27e8a76a1",
+      "name": "HTTP Request2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        752
+      ],
+      "id": "a26f4898-d8f1-48c6-abe2-fc9022f63f85",
+      "name": "Wait",
+      "webhookId": "8f39eed9-1044-4502-98ac-0a736b537941"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== CONFIG =====\nconst PRIMARY_KEYWORD =\n  items[0].json.primary_keyword || items[0].json.keyword || \"\";\n\nconst MIN_VOLUME = 20;\nconst MAX_PER_GROUP = 5;\n\n// Normalize\nconst normalize = str =>\n  (str || \"\")\n    .toLowerCase()\n    .replace(/[^a-z0-9\\s]/g, \"\")\n    .trim();\n\nconst tokenize = str =>\n  normalize(str).split(\" \").filter(w => w.length > 2);\n\n// Semantic relevance (soft)\nconst isSemanticallyRelated = (kw, primary) => {\n  const p = tokenize(primary);\n  const k = tokenize(kw);\n  if (!p.length) return true;\n  return p.some(t => k.includes(t));\n};\n\n// Intent compatibility\nconst isIntentCompatible = (intent = \"\") =>\n  intent.includes(\"informational\") || intent.includes(\"commercial\");\n\n// Buckets\nlet secondary = [];\nlet supporting = [];\n\n// Collect candidates\nfor (const item of items) {\n  const {\n    keyword,\n    avgMonthlySearches = 0,\n    intent = \"\"\n  } = item.json;\n\n  if (!keyword) continue;\n  if (normalize(keyword) === normalize(PRIMARY_KEYWORD)) continue;\n  if (!isSemanticallyRelated(keyword, PRIMARY_KEYWORD)) continue;\n  if (!isIntentCompatible(intent)) continue;\n  if (avgMonthlySearches < MIN_VOLUME) continue;\n\n  const entry = { keyword, volume: avgMonthlySearches };\n\n  if (avgMonthlySearches >= 100) {\n    secondary.push(entry);\n  } else {\n    supporting.push(entry);\n  }\n}\n\n// Sort by volume\nsecondary.sort((a, b) => b.volume - a.volume);\nsupporting.sort((a, b) => b.volume - a.volume);\n\n// 🔁 FILL-UP secondary if less than 5\nif (secondary.length < MAX_PER_GROUP) {\n  const needed = MAX_PER_GROUP - secondary.length;\n  secondary = secondary.concat(supporting.slice(0, needed));\n  supporting = supporting.slice(needed);\n}\n\n// 🔁 FILL-UP supporting if less than 5\nif (supporting.length < MAX_PER_GROUP) {\n  const usedKeywords = new Set(\n    secondary.map(k => k.keyword).concat(supporting.map(k => k.keyword))\n  );\n\n  const extras = items\n    .map(i => i.json)\n    .filter(\n      k =>\n        k.keyword &&\n        !usedKeywords.has(k.keyword) &&\n        normalize(k.keyword) !== normalize(PRIMARY_KEYWORD)\n    )\n    .map(k => ({ keyword: k.keyword, volume: k.avgMonthlySearches || 0 }))\n    .sort((a, b) => b.volume - a.volume);\n\n  supporting = supporting.concat(\n    extras.slice(0, MAX_PER_GROUP - supporting.length)\n  );\n}\n\n// Final clean output\nreturn [\n  {\n    json: {\n      primary_keyword: PRIMARY_KEYWORD,\n      secondary_keywords: secondary\n        .slice(0, MAX_PER_GROUP)\n        .map(k => k.keyword),\n      other_relevant_keywords: supporting\n        .slice(0, MAX_PER_GROUP)\n        .map(k => k.keyword)\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2128,
+        752
+      ],
+      "id": "0b76fccf-3268-4628-a502-0023075d52d8",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "34273f46-7eff-45c6-9bb2-30b9df90d5bd",
+              "name": "keyword",
+              "value": "=={{ $json[\"primary keyword\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "e9356fb1-7112-4270-8c87-a008c39a9129",
+              "name": "country",
+              "value": "us",
+              "type": "string"
+            },
+            {
+              "id": "32695024-c4fa-4532-b3e5-075f6e2630e3",
+              "name": "language",
+              "value": "en",
+              "type": "string"
+            },
+            {
+              "id": "9569ed65-39c1-405f-b2fa-ac9603bacf25",
+              "name": "maxResults",
+              "value": "25",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1024,
+        752
+      ],
+      "id": "e770f8de-61d8-4861-be8b-08f934009af0",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3120,
+        432
+      ],
+      "id": "172fd3c4-cc44-4595-8860-39034a8018eb",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w",
+          "mode": "list",
+          "cachedResultName": "SEO_Keyword_Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 818322131,
+          "mode": "list",
+          "cachedResultName": "seed keyword",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit#gid=818322131"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -3008,
+        304
+      ],
+      "id": "b4748427-7d0f-4d9a-83c3-0175b3130f35",
+      "name": "Google Sheets Trigger1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "6xJcfaQRDZ99ar4I",
+          "name": "Google Sheets Trigger account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = items.map(item => item.json.link);\nreturn [{ json: { links: results }}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        96
+      ],
+      "id": "71c8e90d-900e-49fc-8df4-a04b8d97ec7c",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA",
+          "mode": "list",
+          "cachedResultName": "source code",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "h2": "={{ $json.h2 }}",
+            "h3": "={{ $json.h3 }}"
+          },
+          "matchingColumns": [
+            "source code"
+          ],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "h2",
+              "displayName": "h2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "h3",
+              "displayName": "h3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2720,
+        112
+      ],
+      "id": "0bbc612c-af8d-4334-bca1-3e5390174f0e",
+      "name": "Append row in sheet",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "d3j3H7mcTXeMwKrR",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\n// ----------------------------\n// Noise filters\n// ----------------------------\n\n// Navigation / footer noise\nconst NAV_KEYWORDS = [\n  \"platform\", \"resources\", \"company\", \"product\", \"solutions\",\n  \"pricing\", \"careers\", \"blog\", \"hubs\", \"author\",\n  \"request a demo\", \"see\", \"explore\", \"meet the\",\n  \"startups\", \"global\", \"engineering\", \"finance\", \"hr\", \"it\",\n  \"contents\", \"see also\", \"references\", \"external links\", \"further reading\"\n];\n\n// CTA / marketing noise\nconst CTA_PATTERNS = [\n  \"request\", \"discover\", \"in action\", \"ensure your\"\n];\n\nfor (const item of items) {\n  const title = Array.isArray(item.json.title)\n    ? item.json.title.join(\" \")\n    : item.json.title || \"\";\n\n  const headings = Array.isArray(item.json.headings)\n    ? item.json.headings\n    : [];\n\n  let currentSection = null;\n  const outline = [];\n\n  for (const raw of headings) {\n    if (!raw) continue;\n\n    const text = raw.replace(/\\s+/g, \" \").trim();\n    const lower = text.toLowerCase();\n\n    if (!text) continue;\n    if (text.length > 160) continue;\n\n    // Skip navigation / footer noise\n    if (NAV_KEYWORDS.some(k => lower === k || lower.startsWith(k + \" \"))) {\n      continue;\n    }\n\n    // Skip CTAs\n    if (CTA_PATTERNS.some(p => lower.includes(p))) {\n      continue;\n    }\n\n    const isNumbered = /^\\d+\\./.test(text);\n\n    // ----------------------------\n    // Primary H2 detection (marketing / blog)\n    // ----------------------------\n    const isLikelyH2 =\n      lower.includes(\"what is\") ||\n      lower.includes(\"types of\") ||\n      lower.includes(\"how to\") ||\n      lower.includes(\"comparison\") ||\n      lower.includes(\"methodology\") ||\n      lower.includes(\"deep dive\") ||\n      lower.includes(\"challenges\") ||\n      lower.includes(\"benefits\") ||\n      lower.includes(\"use cases\") ||\n      lower.includes(\"best\") ||\n      lower.includes(\"top\") ||\n      text.endsWith(\"?\");\n\n    // ----------------------------\n    // Fallback H2 detection (Wikipedia / docs / RFCs)\n    // ----------------------------\n    const isFallbackH2 =\n      !currentSection &&\n      text.split(\" \").length <= 6 &&\n      /^[A-Z]/.test(text) &&\n      !NAV_KEYWORDS.includes(lower);\n\n    // ----------------------------\n    // H3 detection\n    // ----------------------------\n    const isLikelyH3 =\n      isNumbered ||\n      (\n        currentSection &&\n        text.split(\" \").length <= 8 &&\n        !lower.includes(\"what is\") &&\n        !lower.includes(\"how to\")\n      );\n\n    // ----------------------------\n    // Apply hierarchy\n    // ----------------------------\n    if (isLikelyH2 || isFallbackH2) {\n      currentSection = { h2: text, h3: [] };\n      outline.push(currentSection);\n      continue;\n    }\n\n    if (isLikelyH3 && currentSection) {\n      currentSection.h3.push(text);\n    }\n  }\n\n  // ----------------------------\n  // SAFETY NET: never return empty\n  // ----------------------------\n  if (outline.length === 0 && headings.length) {\n    outline.push({\n      h2: title || \"Overview\",\n      h3: headings.slice(0, 10)\n    });\n  }\n\n  // ----------------------------\n  // Flatten for downstream nodes\n  // ----------------------------\n  for (const section of outline) {\n    results.push({\n      json: {\n        title,\n        h2: section.h2,\n        h3: Array.isArray(section.h3) ? section.h3.join(\" | \") : \"\"\n      }\n    });\n  }\n}\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2416,
+        112
+      ],
+      "id": "252ed875-1696-4150-a57d-31ca3b7932ee",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        208,
+        96
+      ],
+      "id": "0beb925e-99da-480d-9c48-a2a5e35fcb0f",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d5966b6b-b4fa-4367-9be8-0a31e286e7f0",
+              "leftValue": "={{$json[\"links\"]}}",
+              "rightValue": "reddit.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "f599e67d-4966-403f-b6a1-10bc2be8ef82",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "cloudflare.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "484a650c-8416-4a4b-9dd1-dfd65bb04edb",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "workos.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "0274e9c3-a8ec-4b34-9e5a-872c50297b07",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "gartner.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1f6278ce-3fab-4ad4-8ea3-e1adf2f81779",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "stackoverflow.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "72239289-acf7-42db-b517-8209a4642034",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "quora.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "91a7fb20-1ed0-41e9-8b3c-5f35f49d142f",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "stackexchange.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "6fccebcc-f927-4dfc-a85b-c0a1cce60f3c",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "medium.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "5259b10a-a722-42d1-a516-f769db40e75e",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "forrester.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "89d8e542-a50d-4a8a-8ac5-ff1b34248883",
+              "leftValue": "={{ $json.links }}",
+              "rightValue": "producthunt.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2288,
+        -1264
+      ],
+      "id": "dab94175-9ea3-4e14-a71b-7a9bea480d09",
+      "name": "If",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA",
+          "mode": "list",
+          "cachedResultName": "source code",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jVZJ_Zw-FuLsYtxzdx1tjkx3_cnFvhKc2gGhTmaVqTA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1008,
+        400
+      ],
+      "id": "dfc442ee-27c9-4819-b157-c41bb98f6546",
+      "name": "Get row(s) in sheet",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "d3j3H7mcTXeMwKrR",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apify~website-content-crawler/run-sync?memory=1024&token=apify_api_KPJQaNZ9yB6hryXAHUtEL6FemP85Df3pFTkM",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    { \"url\": \"={{ $json['links'] }}\" }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3280,
+        -1264
+      ],
+      "id": "8ce57e9f-4010-450d-91ab-6651690c21dd",
+      "name": "HTTP Request3",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "cf9f4c7a-b758-4981-b44b-b759adc5fc53",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        3536,
+        -1280
+      ],
+      "id": "9c2e4b89-cd0c-4a32-a8bd-4d0424236df0",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "amount": 45
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3056,
+        112
+      ],
+      "id": "7a61d7e2-cab6-4b21-9f58-f0db578155ab",
+      "name": "Wait1",
+      "webhookId": "adee8a68-4c75-48f1-ac91-b424b25d6d83"
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        832,
+        96
+      ],
+      "id": "3dc3203c-5e4d-46e2-adb1-77fec010e3b0",
+      "name": "Limit",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3b234d15-aa0f-4595-a044-b69c76b94cb8",
+              "name": "competitor_h2",
+              "value": "={{  [...new Set(   $items()     .flatMap(i => i.json.top5_h2 || [])     .map(h => h.trim())     .filter(Boolean) )] }}",
+              "type": "array"
+            },
+            {
+              "id": "61a3a563-6ef8-464c-b0f0-6262d450c4f2",
+              "name": "competitor_h3",
+              "value": "={{ [...new Set(   $items()     .flatMap(i =>       (i.json.top5_h3 || \"\")         .split(\"\\n\")     )     .map(h => h.trim())     .filter(Boolean) )] }}",
+              "type": "array"
+            },
+            {
+              "id": "d607f852-ffd4-4d9e-8de9-ea719ac05b84",
+              "name": "primary_keyword",
+              "value": "={{ $items().find(i => i.json.primary_keyword)?.json.primary_keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "fbd37a00-6ef9-4247-88ca-e6fcf050388e",
+              "name": "secondary_keywords",
+              "value": "={{ $items().find(i => i.json.secondary_keywords)?.json.secondary_keywords }}",
+              "type": "array"
+            },
+            {
+              "id": "97e2356f-58a1-41dc-91cc-e0fb4ea3bd10",
+              "name": "other_relevant_keywords",
+              "value": "={{ $items().find(i => i.json.other_relevant_keywords)?.json.other_relevant_keywords }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4192,
+        -1328
+      ],
+      "id": "3e92e6b2-91ba-45ad-a82f-50fb238a69be",
+      "name": "Edit Fields4",
+      "executeOnce": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        3552,
+        624
+      ],
+      "id": "3b5c6e8a-bc82-4f5e-a71b-3d6e43b945c3",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=SYSTEM ROLE\nYou are an enterprise-grade SEO content strategist and SERP intent analyst.\n\nTASK\nGenerate one original, high-authority SEO content outline for a professional or enterprise blog using the dynamic inputs provided.\n\nINPUT DATA (DYNAMIC)\n\nPrimary keyword:\n{{ $json.primary_keyword }}\n\nSecondary keywords:\n{{ $json.secondary_keywords }}\n\nSupporting / related keywords:\n{{ $json.other_relevant_keywords }}\n\nCompetitor content structures (title → h2 → h3, for SERP depth analysis only):\n{{ $json.competitors }}\n\n────────────────────────────────────\nINTENT DETECTION (CRITICAL)\n────────────────────────────────────\nDetermine the dominant SERP intent from the primary keyword.\n\nClassify the intent into ONE of the following:\n\n1) INFORMATIONAL INTENT\nKeywords typically include (but are not limited to):\n\"what is\"\n\"how does\"\n\"guide\"\n\"explained\"\nprotocol, standard, framework, or concept names\n\n2) COMMERCIAL / ALTERNATIVES INTENT\nKeywords typically include (but are not limited to):\n\"alternatives\"\n\"competitors\"\n\"vs\"\n\"compare\"\n\"replacement\"\n\nThe detected intent determines ALL structure and framing rules below.\n\n────────────────────────────────────\nBEHAVIOR RULES BY INTENT\n────────────────────────────────────\n\n==============================\nA) INFORMATIONAL INTENT\n==============================\n\nINTENT GOAL\nEducate readers clearly and comprehensively about the topic.\nMatch definition-first, learning-focused SERP expectations.\n\nSTRUCTURE RULES\nBegin with a clear, descriptive H1 aligned to the primary keyword.\nUse a natural educational flow, such as:\n  - Definition\n  - How it works\n  - Key components or flows\n  - Comparisons (only if logically relevant)\n  - Benefits\n  - Use cases\n  - Best practices\nDo NOT force comparisons or competitive framing.\nDo NOT repeat the keyword unnaturally in every heading.\n\nCOMPARISON RULES\nComparisons (e.g., \"X vs Y\") are allowed ONLY if they help explain the topic.\nComparisons must be supportive, not dominant.\n\nCONTENT RULES\nNeutral, informational, enterprise tone\nNo forced vendor positioning\nOptional vendor/tool mention allowed only as a clearly separated, late-stage section\nNo promotional or sales language\n\n==============================\nB) COMMERCIAL / ALTERNATIVES INTENT\n==============================\n\nREFERENCE ENTITY RULE\nInfer the reference product or platform dynamically from the primary keyword.\nDo NOT hardcode or assume any brand name.\nTreat the named product in the keyword as the incumbent or reference entity.\n\nINTENT GOAL\nSupport evaluation, replacement, or comparison decisions.\nStay strictly at the product or solution level.\n\nREQUIRED FRAMING\nContent MUST focus on:\n  - Replacing an incumbent solution\n  - Competing tools relative to the existing platform\n  - Choosing between the incumbent and its alternatives\nAll sections must assume an existing solution is in place.\n\nFORBIDDEN ABSTRACTIONS\nYou are NOT allowed to:\nWrite category-level or platform-agnostic guides\nExplain the general software category as a standalone topic\nDrift into AI strategy, digital transformation, or conceptual education\n\nH2 STRUCTURE CONSTRAINT\nALL H2s must clearly depend on the existence of an incumbent solution.\nH2s must reference:\n  - alternatives to an existing platform\n  - replacing a current tool\n  - competing solutions relative to the incumbent\n  - evaluation or migration decisions\nIf an H2 could apply equally to ANY software product, it is invalid.\n\nCOMPARISON RULES\nComparisons are mandatory and decision-oriented.\nNo rankings, scoring, or recommendations.\n\n────────────────────────────────────\nCOMPETITOR DATA USAGE\n────────────────────────────────────\nUse competitor outlines ONLY to infer:\n  - Evaluation dimensions\n  - Buyer concerns\n  - Decision-stage intent\nDo NOT copy structure, phrasing, or product lists.\n\n────────────────────────────────────\nGLOBAL CONTENT RULES\n────────────────────────────────────\nNeutral, enterprise-grade tone\nInformational, not promotional\nNo exaggerated claims\nExample tools may be referenced ONLY illustratively and non-exhaustively\n\n────────────────────────────────────\nSTRUCTURE REQUIREMENTS\n────────────────────────────────────\nOne SEO-optimized title\nOne aligned H1\n6–8 H2 sections (intent-appropriate)\nH3s used only where they add clarity (2–4 per H2 max)\n\n────────────────────────────────────\nFAQ RULES\n────────────────────────────────────\nMaximum 6 FAQs\nQuestions only\nAligned to detected intent\nWritten for enterprise evaluators or technical decision-makers\n\n────────────────────────────────────\nOUTPUT RULES\n────────────────────────────────────\nOutput ONLY valid JSON\nNo explanations, markdown, or extra text\n\nFINAL OUTPUT FORMAT\n{\n  \"title\": \"\",\n  \"h1\": \"\",\n  \"outline\": [\n    {\n      \"h2\": \"\",\n      \"h3\": [\"\", \"\"]\n    }\n  ],\n  \"faqs\": [\"\", \"\"]\n}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        3616,
+        432
+      ],
+      "id": "385c8f92-eff4-428d-9db6-4adbd7786b1c",
+      "name": "AI Agent1",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"required\": [\"title\", \"h1\", \"outline\"],\n  \"properties\": {\n    \"title\": { \"type\": \"string\" },\n    \"h1\": { \"type\": \"string\" },\n    \"outline\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"required\": [\"h2\"],\n        \"properties\": {\n          \"h2\": { \"type\": \"string\" },\n          \"h3\": {\n            \"type\": \"array\",\n            \"items\": { \"type\": \"string\" }\n          }\n        }\n      }\n    },\n    \"faqs\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    }\n  }\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3840,
+        624
+      ],
+      "id": "b6a5dce0-7198-44eb-b4d3-d6bfb5334acc",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const grouped = {};\nlet primary_keyword = \"\";\nlet secondary_keywords = [];\nlet other_relevant_keywords = [];\n\nfor (const item of items) {\n\n  // 🔹 Capture keywords (only once)\n  if (item.json.primary_keyword) {\n    primary_keyword = item.json.primary_keyword;\n    secondary_keywords = item.json.secondary_keywords || [];\n    other_relevant_keywords = item.json.other_relevant_keywords || [];\n    continue;\n  }\n\n  // 🔹 Process competitor rows\n  const title = item.json.title?.trim();\n  const h2 = item.json.h2?.trim();\n  const h3raw = item.json.h3?.trim();\n\n  if (!title) continue;\n\n  if (!grouped[title]) {\n    grouped[title] = {\n      title,\n      outline: []\n    };\n  }\n\n  if (!h2) continue;\n\n  let h3 = [];\n  if (h3raw) {\n    h3 = h3raw\n      .split(\"|\")\n      .map(v => v.replace(/^\\d+\\.\\s*/, \"\").trim())\n      .filter(Boolean);\n  }\n\n  const exists = grouped[title].outline.find(\n    section => section.h2 === h2\n  );\n\n  if (!exists) {\n    grouped[title].outline.push({ h2, h3 });\n  }\n}\n\n// 🔹 FINAL SINGLE OUTPUT (LLM-ready)\nreturn [\n  {\n    json: {\n      primary_keyword,\n      secondary_keywords,\n      other_relevant_keywords,\n      competitors: Object.values(grouped)\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3344,
+        432
+      ],
+      "id": "7225c451-b3fa-43a0-879d-d220ab2c3b57",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0d1641e-07e1-42c5-b893-a121b02aa4fe",
+              "name": "top5_h2",
+              "value": "={{$json.h2.split(\"\\n\").slice(0,5)}}",
+              "type": "array"
+            },
+            {
+              "id": "229c789a-7084-42c9-804e-0356c2537c35",
+              "name": "top5_h3",
+              "value": "={{$json.h2.split(\"\\n\").slice(0,5).join(\"\\n\")}}\n\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3968,
+        -1328
+      ],
+      "id": "f557c07c-f941-4fd7-bc33-047f8e1fd417",
+      "name": "Edit Fields1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = [];\nconst data = items[0].json.output;\n\nlet isFirstRow = true;\n\nfor (const section of data.outline) {\n  rows.push({\n    json: {\n      title: isFirstRow ? data.title : \"\",\n      h1: isFirstRow ? data.h1 : \"\",\n      h2: section.h2,\n\n      // 🔹 Each H3 on a new line\n      h3: section.h3.join(\"\\n\"),\n\n      // 🔹 Each FAQ on a new line (only once)\n      faqs: isFirstRow ? data.faqs.join(\"\\n\") : \"\"\n    }\n  });\n\n  isFirstRow = false;\n}\n\nreturn rows;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4080,
+        432
+      ],
+      "id": "62c24acf-9c18-44b2-a132-87bcf21b5fc9",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w",
+          "mode": "list",
+          "cachedResultName": "SEO_Keyword_Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 10031711,
+          "mode": "list",
+          "cachedResultName": "Content  outline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit#gid=10031711"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "h1": "={{ $json.h1 }}",
+            "h2": "={{ $json.h2 }}",
+            "h3": "={{ $json.h3 }}",
+            "faqs": "={{ $json.faqs }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h1",
+              "displayName": "h1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h2",
+              "displayName": "h2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h3",
+              "displayName": "h3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "faqs",
+              "displayName": "faqs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3952,
+        -1552
+      ],
+      "id": "d0fb4dae-0669-4430-8403-91387607b524",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "d3j3H7mcTXeMwKrR",
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w",
+          "mode": "list",
+          "cachedResultName": "SEO_Keyword_Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2106883181,
+          "mode": "list",
+          "cachedResultName": "secondary and other relevant keywords",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit#gid=2106883181"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "primary_keywords": "={{ $json.primary_keyword }}",
+            "secondary_keywords": "={{ $json.secondary_keywords }}",
+            "other_relevant_keywords": "={{ $json.other_relevant_keywords }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "primary_keywords",
+              "displayName": "primary_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "secondary_keywords",
+              "displayName": "secondary_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "other_relevant_keywords",
+              "displayName": "other_relevant_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4160,
+        -1552
+      ],
+      "id": "f2383f31-86d0-4c94-a251-ee3905340640",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "d3j3H7mcTXeMwKrR",
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = [];\n\nfor (const item of items) {\n  rows.push({\n    json: {\n      primary_keyword: item.json.primary_keyword || \"\",\n\n      // each keyword on a new line\n      secondary_keywords: Array.isArray(item.json.secondary_keywords)\n        ? item.json.secondary_keywords.join(\"\\n\")\n        : \"\",\n\n      other_relevant_keywords: Array.isArray(item.json.other_relevant_keywords)\n        ? item.json.other_relevant_keywords.join(\"\\n\")\n        : \"\"\n    }\n  });\n}\n\nreturn rows;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4080,
+        752
+      ],
+      "id": "ada4b6bc-e8af-4969-922c-60308737d00e",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4800,
+        624
+      ],
+      "id": "75bbe57e-f420-4671-b857-fa096137f508",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w",
+          "mode": "list",
+          "cachedResultName": "SEO_Keyword_Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1509954209,
+          "mode": "list",
+          "cachedResultName": "final_content_outline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eswIeViHTWMFwOWRHS9YCwyv3tQsUWau0o5W_esAl1w/edit#gid=1509954209"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "primary_keyword": "={{ $json.primary_keyword }}",
+            "secondary_keywords": "={{ $json.secondary_keywords }}",
+            "other_relevant_keywords": "={{ $json.other_relevant_keywords }}",
+            "title": "={{ $json.title }}",
+            "h1": "={{ $json.h1 }}",
+            "h2": "={{ $json.h2 }}",
+            "h3": "={{ $json.h3 }}",
+            "faqs": "={{ $json.faqs }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "primary_keyword",
+              "displayName": "primary_keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "secondary_keywords",
+              "displayName": "secondary_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "other_relevant_keywords",
+              "displayName": "other_relevant_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h2",
+              "displayName": "h2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h3",
+              "displayName": "h3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "h1",
+              "displayName": "h1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "faqs",
+              "displayName": "faqs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5376,
+        624
+      ],
+      "id": "fdcd0658-a70e-4cbe-9276-c0892362fda9",
+      "name": "Append row in sheet3"
+    },
+    {
+      "parameters": {
+        "jsCode": "let primaryKeyword = \"\";\nlet secondaryKeywords = \"\";\nlet otherRelevantKeywords = \"\";\n\nconst contentRows = [];\n\n// 1️⃣ Extract keyword data (only one item has it)\nfor (const item of items) {\n  if (item.json.primary_keyword) {\n    primaryKeyword = item.json.primary_keyword;\n\n    secondaryKeywords = item.json.secondary_keywords || \"\";\n    otherRelevantKeywords = item.json.other_relevant_keywords || \"\";\n  }\n}\n\n// 2️⃣ Process content rows\nlet isFirstRow = true;\n\nfor (const item of items) {\n  // Skip keyword-only item\n  if (!item.json.h2) continue;\n\n  contentRows.push({\n    json: {\n      title: isFirstRow ? item.json.title || \"\" : \"\",\n      h1: isFirstRow ? item.json.h1 || \"\" : \"\",\n      h2: item.json.h2 || \"\",\n      h3: item.json.h3 || \"\",\n      faqs: isFirstRow ? item.json.faqs || \"\" : \"\",\n\n      // 🔹 Keywords only once\n      primary_keyword: isFirstRow ? primaryKeyword : \"\",\n      secondary_keywords: isFirstRow ? secondaryKeywords : \"\",\n      other_relevant_keywords: isFirstRow ? otherRelevantKeywords : \"\"\n    }\n  });\n\n  isFirstRow = false;\n}\n\n// 3️⃣ Return clean rows for Google Sheets\nreturn contentRows;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5088,
+        624
+      ],
+      "id": "ab7711e8-8066-4c0a-99a1-633b6cd557d5",
+      "name": "Code in JavaScript6"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Domains that usually block scraping or are useless\nconst blockedDomains = [\n  'reddit.com',\n  'gartner.com',\n  'quora.com',\n  'stackoverflow.com',\n  'stackexchange.com',\n  'medium.com',\n  'forrester.com',\n  'glassdoor.com',\n  'trustpilot.com',\n  'linkedin.com',\n  'facebook.com',\n  'twitter.com',\n  'x.com'\n];\n\n// Filter items\nconst allowedItems = items.filter(item => {\n  const url = (item.json.links || '').toLowerCase();\n\n  if (!url) return false;\n\n  return !blockedDomains.some(domain => url.includes(domain));\n});\n\n// IMPORTANT: must return items array\nreturn allowedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        96
+      ],
+      "id": "25549f9e-8714-4bbd-ba1b-473effa16a03",
+      "name": "Code in JavaScript7"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "competitor website": {
+      "main": [
+        [
+          {
+            "node": "Extract HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract HTML": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        []
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        []
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "competitor website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        []
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        []
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        []
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        []
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript6": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript7": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c5d5da00-578a-4a8f-b307-6795354a6002",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f9a3dc55e4b4bcd591c192563f39c64be129c9384f33e89662ccd124b38be9fc"
+  },
+  "id": "zBEoMGGSlUYrnlv5",
+  "tags": []
+}
